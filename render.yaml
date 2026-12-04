@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dias-libres-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dias-libres-db
+          property: connectionString
+      - key: API_KEY
+        generateValue: true
+
+databases:
+  - name: dias-libres-db
+    databaseName: dias_libres
+    user: dias_libres_user
+    plan: free
