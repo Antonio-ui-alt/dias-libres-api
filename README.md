@@ -1,6 +1,6 @@
 # API de días libres
 
-API en Python con FastAPI y PostgreSQL. El esquema sigue la imagen: `id`, `email`, `vacation_days` y `sick_days`. Render crea la base de datos PostgreSQL `dias_libres` al desplegar el Blueprint.
+API en Python con FastAPI y PostgreSQL. El esquema sigue la imagen: `id`, `email`, `vacation_days` y `sick_days`. Render crea la base PostgreSQL `dias_libres` al desplegar el Blueprint.
 
 ## Abrir en Visual Studio Code
 
@@ -51,12 +51,8 @@ Ejemplo de petición autenticada:
 Invoke-RestMethod -Headers @{ "X-API-Key" = $env:API_KEY } -Uri "http://127.0.0.1:8000/api/dias-libres"
 ```
 
-## Publicar en GitHub y Render
+## Publicación
 
-1. Crea un repositorio público nuevo en tu cuenta de GitHub.
-2. Sube el contenido de esta carpeta a la raíz del repositorio. No subas contraseñas, claves ni una copia de la base de datos.
-3. En Render, elige **New > Blueprint**, conecta ese repositorio y confirma el plan mostrado para el servicio y PostgreSQL.
-4. Render lee `render.yaml`, crea el servicio web y la base `dias_libres`, conecta `DATABASE_URL` y genera la clave `API_KEY` como variable secreta.
-5. Al terminar el despliegue, Render mostrará una dirección como `https://dias-libres-api.onrender.com`. Prueba `/health` y `/docs`.
+El código público está en [Antonio-ui-alt/dias-libres-api](https://github.com/Antonio-ui-alt/dias-libres-api). El Blueprint de Render crea la API y la base `dias_libres`, conecta `DATABASE_URL` y genera `API_KEY` como variable secreta. Render muestra la URL del servicio al terminar. Las bases gratuitas de Render caducan a los 30 días.
 
-La captura contiene correos reales: no se incluyen en archivos ni datos de ejemplo. Añade los registros directamente a la API cuando esté desplegada. Conserva `API_KEY` en privado y envíala en la cabecera `X-API-Key` al usar las rutas de registros.
+La captura contenía correos personales: no se incluyen en el repositorio. Conserva `API_KEY` en privado y envíala en la cabecera `X-API-Key` al usar las rutas de registros.
